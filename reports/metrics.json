@@ -1,0 +1,195 @@
+{
+  "meta": {
+    "data_source": "SECOM (UCI)",
+    "raw_dir": "data/raw",
+    "n_wafers": 1567,
+    "n_fail": 104,
+    "n_sensors_raw": 590,
+    "period": [
+      "2008-07-19 11:55:00",
+      "2008-10-17 06:07:00"
+    ],
+    "split_sizes": {
+      "train": 861,
+      "val": 235,
+      "test": 471
+    },
+    "split_fail": {
+      "train": 71,
+      "val": 7,
+      "test": 26
+    },
+    "alarm_rate_target": 0.1,
+    "preprocess": {
+      "kept": 444,
+      "dropped": 146,
+      "dropped_by_reason": {
+        "missing": 24,
+        "constant": 122
+      }
+    },
+    "best_model": "rf",
+    "model_names": {
+      "spc": "SPC 관리한계 이탈 수",
+      "iforest": "Isolation Forest (비지도)",
+      "rf": "랜덤 포레스트 (지도)"
+    },
+    "rf_top_sensors": {
+      "sensor_059": 0.032588229326762884,
+      "sensor_247": 0.009939246220692779,
+      "sensor_064": 0.009219749976756562,
+      "sensor_519": 0.009052558775218158,
+      "sensor_033": 0.008984442705816857,
+      "sensor_065": 0.00883745729788813,
+      "sensor_000": 0.007583000789356749,
+      "sensor_205": 0.007271375100956965,
+      "sensor_290": 0.0071926871586613875,
+      "sensor_031": 0.0070130564453739835,
+      "sensor_021": 0.0069919028749282335,
+      "sensor_460": 0.006639249795791619,
+      "sensor_477": 0.0064813124916892235,
+      "sensor_090": 0.0060331406427912,
+      "sensor_341": 0.005998850539127568
+    }
+  },
+  "cv_time": {
+    "spc": {
+      "roc_auc_mean": 0.5884039443747339,
+      "roc_auc_std": 0.22098913598213063,
+      "pr_auc_mean": 0.18377038343019733,
+      "base_rate": 0.033490391722099035,
+      "folds": 4
+    },
+    "iforest": {
+      "roc_auc_mean": 0.5475993507088552,
+      "roc_auc_std": 0.18172235720315055,
+      "pr_auc_mean": 0.20440983604633498,
+      "base_rate": 0.033490391722099035,
+      "folds": 4
+    },
+    "rf": {
+      "roc_auc_mean": 0.6279519340166755,
+      "roc_auc_std": 0.14813498471152153,
+      "pr_auc_mean": 0.13314719562942573,
+      "base_rate": 0.033490391722099035,
+      "folds": 4
+    }
+  },
+  "cv_random": {
+    "spc": {
+      "roc_auc_mean": 0.5626645960108181,
+      "roc_auc_std": 0.11394847672688181,
+      "pr_auc_mean": 0.15128808758059256,
+      "base_rate": 0.0711664591116646,
+      "folds": 5
+    },
+    "iforest": {
+      "roc_auc_mean": 0.5656011341318137,
+      "roc_auc_std": 0.12175870686990678,
+      "pr_auc_mean": 0.1868394523236206,
+      "base_rate": 0.0711664591116646,
+      "folds": 5
+    },
+    "rf": {
+      "roc_auc_mean": 0.7616866085514665,
+      "roc_auc_std": 0.04276009910726778,
+      "pr_auc_mean": 0.24371600979490737,
+      "base_rate": 0.0711664591116646,
+      "folds": 5
+    }
+  },
+  "val": {
+    "spc": {
+      "n": 235,
+      "n_fail": 7,
+      "fail_rate": 0.029787234042553193,
+      "roc_auc": 0.5827067669172932,
+      "pr_auc": 0.05838777656550533,
+      "threshold": 14.0,
+      "alarms": 28,
+      "caught_fail": 3,
+      "false_alarm": 25,
+      "missed_fail": 4,
+      "normal_pass": 203,
+      "recall": 0.42857142857142855,
+      "precision": 0.10714285714285714
+    },
+    "iforest": {
+      "n": 235,
+      "n_fail": 7,
+      "fail_rate": 0.029787234042553193,
+      "roc_auc": 0.5833333333333334,
+      "pr_auc": 0.04819027173965652,
+      "threshold": 0.4287637574528189,
+      "alarms": 24,
+      "caught_fail": 1,
+      "false_alarm": 23,
+      "missed_fail": 6,
+      "normal_pass": 205,
+      "recall": 0.14285714285714285,
+      "precision": 0.041666666666666664
+    },
+    "rf": {
+      "n": 235,
+      "n_fail": 7,
+      "fail_rate": 0.029787234042553193,
+      "roc_auc": 0.8120300751879699,
+      "pr_auc": 0.18156795585367014,
+      "threshold": 0.11229135708418124,
+      "alarms": 24,
+      "caught_fail": 3,
+      "false_alarm": 21,
+      "missed_fail": 4,
+      "normal_pass": 207,
+      "recall": 0.42857142857142855,
+      "precision": 0.125
+    }
+  },
+  "test": {
+    "spc": {
+      "n": 471,
+      "n_fail": 26,
+      "fail_rate": 0.055201698513800426,
+      "roc_auc": 0.5306395851339671,
+      "pr_auc": 0.07306126605454999,
+      "threshold": 14.0,
+      "alarms": 40,
+      "caught_fail": 3,
+      "false_alarm": 37,
+      "missed_fail": 23,
+      "normal_pass": 408,
+      "recall": 0.11538461538461539,
+      "precision": 0.075
+    },
+    "iforest": {
+      "n": 471,
+      "n_fail": 26,
+      "fail_rate": 0.055201698513800426,
+      "roc_auc": 0.49904926534140015,
+      "pr_auc": 0.0636828513531855,
+      "threshold": 0.4287637574528189,
+      "alarms": 74,
+      "caught_fail": 4,
+      "false_alarm": 70,
+      "missed_fail": 22,
+      "normal_pass": 375,
+      "recall": 0.15384615384615385,
+      "precision": 0.05405405405405406
+    },
+    "rf": {
+      "n": 471,
+      "n_fail": 26,
+      "fail_rate": 0.055201698513800426,
+      "roc_auc": 0.6534140017286085,
+      "pr_auc": 0.09207500508876695,
+      "threshold": 0.11229135708418124,
+      "alarms": 85,
+      "caught_fail": 7,
+      "false_alarm": 78,
+      "missed_fail": 19,
+      "normal_pass": 367,
+      "recall": 0.2692307692307692,
+      "precision": 0.08235294117647059
+    }
+  }
+}

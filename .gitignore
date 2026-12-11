@@ -1,0 +1,10 @@
+# 원본 데이터는 UCI 라이선스·용량 때문에 저장소에 올리지 않고, 받는 방법만 README에 적는다
+data/raw/*
+!data/raw/.gitkeep
+data/sample/
+models/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.pytest_cache/
